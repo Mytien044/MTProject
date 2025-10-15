@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Product Management";
+}
+
+<h2>Quản lý sản phẩm</h2>
+
+<button id="btnAdd" class="btn btn-primary mb-3">+ Thêm sản phẩm</button>
+
+<table id="ProductTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<!-- 🟢 Modal Chỉnh sửa sản phẩm -->
+<div class="modal fade" id="editProductModal" tabindex="-1" role="dialog" aria-labelledby="editProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editProductModalLabel">Chỉnh sửa sản phẩm</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId" />
+                <div class="form-group">
+                    <label for="editName">Tên sản phẩm</label>
+                    <input type="text" id="editName" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="editPrice">Giá</label>
+                    <input type="number" id="editPrice" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="editQuantity">Số lượng</label>
+                    <input type="number" id="editQuantity" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="button" id="btnSaveEdit" class="btn btn-success">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/view-resources/Views/Product/Index.js"></script>
+}
